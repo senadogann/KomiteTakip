@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\KomiteTakip.Entities\KomiteTakip.Entities.csproj" />
+    <ProjectReference Include="..\KomiteTakip.BLL\KomiteTakip.BLL.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- ayarlar.json depoda yoktur; varsa programın yanına kopyalanır. -->
+    <None Update="ayarlar.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
