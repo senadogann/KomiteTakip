@@ -1,0 +1,10 @@
+Sunucu:
+
+Port:
+
+Veritabanı:
+
+Kullanıcı:
+
+Parola:
+

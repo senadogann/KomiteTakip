@@ -5,4 +5,5 @@ obj/
 *.suo
 
 # Gerçek bağlantı bilgileri depoya girmez
+ayarlar.txt
 ayarlar.json

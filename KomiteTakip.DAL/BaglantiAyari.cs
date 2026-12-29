@@ -1,46 +1,48 @@
 using System;
 using System.IO;
-using System.Text.Json;
 using MySqlConnector;
 
 namespace KomiteTakip.DAL;
 
-/// <summary>Bağlantı bilgilerini koddan değil, yerel ayarlar.json dosyasından okur.</summary>
 public static class BaglantiAyari
 {
-    public static string Oku(string dosyaYolu)
+    // Bağlantı bilgileri koda yazılmaz, yerel ayarlar.txt dosyasından okunur.
+    // Dosyada bir satır başlık, altındaki satır değerdir.
+    public static string Oku(string dosyaAdi)
     {
-        Ayar? ayar;
-        try
-        {
-            ayar = JsonSerializer.Deserialize<Ayar>(File.ReadAllText(dosyaYolu));
-        }
-        catch (JsonException)
-        {
-            throw new InvalidOperationException("ayarlar.json okunamadı. Dosyanın biçimini örnekle karşılaştırın.");
-        }
+        string[] satirlar = File.ReadAllLines(dosyaAdi);
+        if (satirlar.Length < 10 || !uint.TryParse(satirlar[3], out uint port))
+            throw new ArgumentException("ayarlar.txt dosyasındaki bilgileri doldurun.");
 
-        if (ayar == null || ayar.Sunucu == "" || ayar.VeriTabani == "" || ayar.Kullanici == "")
-            throw new InvalidOperationException("ayarlar.json içinde Sunucu, VeriTabani ve Kullanici doldurulmalıdır.");
-
-        var metin = new MySqlConnectionStringBuilder
+        var ayar = new MySqlConnectionStringBuilder
         {
-            Server = ayar.Sunucu,
-            Port = ayar.Port,
-            Database = ayar.VeriTabani,
-            UserID = ayar.Kullanici,
-            Password = ayar.Parola,
-            ConnectionTimeout = 8
+            Server = satirlar[1].Trim(),
+            Port = port,
+            Database = satirlar[5].Trim(),
+            UserID = satirlar[7].Trim(),
+            Password = satirlar[9],
+            SslMode = MySqlSslMode.None,
+            ConnectionTimeout = 5,
+            DefaultCommandTimeout = 5
         };
-        return metin.ConnectionString;
+        return ayar.ConnectionString;
     }
 
-    private class Ayar
+    // Sunucudan gelen ham hata metnini ekranda göstermeyiz.
+    public static string HataAciklamasi(Exception hata)
     {
-        public string Sunucu { get; set; } = "";
-        public uint Port { get; set; } = 3306;
-        public string VeriTabani { get; set; } = "";
-        public string Kullanici { get; set; } = "";
-        public string Parola { get; set; } = "";
+        if (hata is ArgumentException)
+            return hata.Message;
+
+        if (hata is MySqlException mysql)
+        {
+            if (mysql.Number == 1045)
+                return "Oturum açılamadı. Kullanıcı adını ve parolayı kontrol edin.";
+            if (mysql.Number == 1042)
+                return "Bağlantı kurulamadı. Sunucuyu, portu ve ağı kontrol edin.";
+            return $"MySQL hatası ({mysql.Number}). İşlem yapılamadı.";
+        }
+
+        return "İşlem tamamlanamadı.";
     }
 }
