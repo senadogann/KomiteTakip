@@ -449,7 +449,6 @@ partial class GorevFormu
         Name = "GorevFormu";
         StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
         Text = "Görevler";
-        Load += GorevFormu_Load;
         grpGorev.ResumeLayout(false);
         grpGorev.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvYuk).EndInit();

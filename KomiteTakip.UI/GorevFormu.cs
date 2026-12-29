@@ -221,9 +221,4 @@ public partial class GorevFormu : Form
         }
         lblMesaj.Text = sonuc.Mesaj;
     }
-
-    private void GorevFormu_Load(object sender, EventArgs e)
-    {
-
-    }
 }
