@@ -17,344 +17,549 @@ partial class EtkinlikFormu
 
     private void InitializeComponent()
     {
-        this.grpEtkinlik = new System.Windows.Forms.GroupBox();
-        this.lblAd = new System.Windows.Forms.Label();
-        this.txtAd = new System.Windows.Forms.TextBox();
-        this.lblTur = new System.Windows.Forms.Label();
-        this.cmbTur = new System.Windows.Forms.ComboBox();
-        this.lblTarih = new System.Windows.Forms.Label();
-        this.dtpTarih = new System.Windows.Forms.DateTimePicker();
-        this.lblKomite = new System.Windows.Forms.Label();
-        this.cmbKomite = new System.Windows.Forms.ComboBox();
-        this.btnEkle = new System.Windows.Forms.Button();
-        this.btnGuncelle = new System.Windows.Forms.Button();
-        this.btnTemizle = new System.Windows.Forms.Button();
-        this.btnTamamla = new System.Windows.Forms.Button();
-        this.grpPuan = new System.Windows.Forms.GroupBox();
-        this.lblUye = new System.Windows.Forms.Label();
-        this.cmbUye = new System.Windows.Forms.ComboBox();
-        this.lblPuan = new System.Windows.Forms.Label();
-        this.nudPuan = new System.Windows.Forms.NumericUpDown();
-        this.chkTekrar = new System.Windows.Forms.CheckBox();
-        this.btnPuanVer = new System.Windows.Forms.Button();
-        this.lblAra = new System.Windows.Forms.Label();
-        this.txtAra = new System.Windows.Forms.TextBox();
-        this.cmbDurumFiltre = new System.Windows.Forms.ComboBox();
-        this.dgvEtkinlikler = new System.Windows.Forms.DataGridView();
-        this.colEtkinliklerAd = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colEtkinliklerTur = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colEtkinliklerTarih = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colEtkinliklerKomite = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colEtkinliklerDurum = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.lblRapor = new System.Windows.Forms.Label();
-        this.dgvPuanlar = new System.Windows.Forms.DataGridView();
-        this.colPuanlarUye = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colPuanlarPuan = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.colPuanlarTekrar = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.lblMesaj = new System.Windows.Forms.Label();
-        ((System.ComponentModel.ISupportInitialize)(this.dgvEtkinlikler)).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)(this.dgvPuanlar)).BeginInit();
-        this.grpEtkinlik.SuspendLayout();
-        this.grpPuan.SuspendLayout();
-        this.SuspendLayout();
-        // grpEtkinlik
-        this.grpEtkinlik.Location = new System.Drawing.Point(12, 12);
-        this.grpEtkinlik.Name = "grpEtkinlik";
-        this.grpEtkinlik.Size = new System.Drawing.Size(290, 330);
-        this.grpEtkinlik.Text = "Etkinlik bilgileri";
+        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+        System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+        pnlEtkinlik = new System.Windows.Forms.Panel();
+        lblEtkinlikBaslik = new System.Windows.Forms.Label();
+        lblAd = new System.Windows.Forms.Label();
+        txtAd = new System.Windows.Forms.TextBox();
+        lblTur = new System.Windows.Forms.Label();
+        cmbTur = new System.Windows.Forms.ComboBox();
+        lblTarih = new System.Windows.Forms.Label();
+        dtpTarih = new System.Windows.Forms.DateTimePicker();
+        lblKomite = new System.Windows.Forms.Label();
+        cmbKomite = new System.Windows.Forms.ComboBox();
+        btnEkle = new System.Windows.Forms.Button();
+        btnGuncelle = new System.Windows.Forms.Button();
+        btnTemizle = new System.Windows.Forms.Button();
+        btnTamamla = new System.Windows.Forms.Button();
+        pnlPuan = new System.Windows.Forms.Panel();
+        lblPuanBaslik = new System.Windows.Forms.Label();
+        lblUye = new System.Windows.Forms.Label();
+        cmbUye = new System.Windows.Forms.ComboBox();
+        lblPuan = new System.Windows.Forms.Label();
+        nudPuan = new System.Windows.Forms.NumericUpDown();
+        chkTekrar = new System.Windows.Forms.CheckBox();
+        btnPuanVer = new System.Windows.Forms.Button();
+        pnlListe = new System.Windows.Forms.Panel();
+        lblAra = new System.Windows.Forms.Label();
+        txtAra = new System.Windows.Forms.TextBox();
+        cmbDurumFiltre = new System.Windows.Forms.ComboBox();
+        colEtkinliklerAd = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        colEtkinliklerTur = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        colEtkinliklerTarih = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        colEtkinliklerKomite = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        colEtkinliklerDurum = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        dgvEtkinlikler = new System.Windows.Forms.DataGridView();
+        lblRapor = new System.Windows.Forms.Label();
+        colPuanlarUye = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        colPuanlarPuan = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        colPuanlarTekrar = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        dgvPuanlar = new System.Windows.Forms.DataGridView();
+        lblMesaj = new System.Windows.Forms.Label();
+        pnlEtkinlik.SuspendLayout();
+        pnlPuan.SuspendLayout();
+        pnlListe.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)nudPuan).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dgvEtkinlikler).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dgvPuanlar).BeginInit();
+        SuspendLayout();
+        // 
+        // pnlEtkinlik
+        // 
+        pnlEtkinlik.Controls.Add(lblEtkinlikBaslik);
+        pnlEtkinlik.Controls.Add(lblAd);
+        pnlEtkinlik.Controls.Add(txtAd);
+        pnlEtkinlik.Controls.Add(lblTur);
+        pnlEtkinlik.Controls.Add(cmbTur);
+        pnlEtkinlik.Controls.Add(lblTarih);
+        pnlEtkinlik.Controls.Add(dtpTarih);
+        pnlEtkinlik.Controls.Add(lblKomite);
+        pnlEtkinlik.Controls.Add(cmbKomite);
+        pnlEtkinlik.Controls.Add(btnEkle);
+        pnlEtkinlik.Controls.Add(btnGuncelle);
+        pnlEtkinlik.Controls.Add(btnTemizle);
+        pnlEtkinlik.Controls.Add(btnTamamla);
+        pnlEtkinlik.BackColor = System.Drawing.Color.White;
+        pnlEtkinlik.Location = new System.Drawing.Point(20, 20);
+        pnlEtkinlik.Name = "pnlEtkinlik";
+        pnlEtkinlik.Size = new System.Drawing.Size(300, 300);
+        // 
+        // lblEtkinlikBaslik
+        // 
+        lblEtkinlikBaslik.AutoSize = true;
+        lblEtkinlikBaslik.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+        lblEtkinlikBaslik.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        lblEtkinlikBaslik.Text = "Etkinlik bilgileri";
+        lblEtkinlikBaslik.Location = new System.Drawing.Point(16, 12);
+        lblEtkinlikBaslik.Name = "lblEtkinlikBaslik";
+        // 
         // lblAd
-        this.lblAd.AutoSize = true;
-        this.lblAd.Location = new System.Drawing.Point(12, 28);
-        this.lblAd.Name = "lblAd";
-        this.lblAd.Text = "Etkinlik adı";
+        // 
+        lblAd.AutoSize = true;
+        lblAd.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblAd.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblAd.Text = "Etkinlik adı";
+        lblAd.Location = new System.Drawing.Point(16, 42);
+        lblAd.Name = "lblAd";
+        // 
         // txtAd
-        this.txtAd.MaxLength = 100;
-        this.txtAd.Location = new System.Drawing.Point(12, 46);
-        this.txtAd.Name = "txtAd";
-        this.txtAd.Size = new System.Drawing.Size(264, 23);
-        this.txtAd.TabIndex = 0;
+        // 
+        txtAd.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        txtAd.MaxLength = 100;
+        txtAd.Location = new System.Drawing.Point(16, 62);
+        txtAd.Name = "txtAd";
+        txtAd.Size = new System.Drawing.Size(268, 25);
+        txtAd.TabIndex = 0;
+        // 
         // lblTur
-        this.lblTur.AutoSize = true;
-        this.lblTur.Location = new System.Drawing.Point(12, 78);
-        this.lblTur.Name = "lblTur";
-        this.lblTur.Text = "Tür";
+        // 
+        lblTur.AutoSize = true;
+        lblTur.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblTur.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblTur.Text = "Tür";
+        lblTur.Location = new System.Drawing.Point(16, 96);
+        lblTur.Name = "lblTur";
+        // 
         // cmbTur
-        this.cmbTur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbTur.FormattingEnabled = true;
-        this.cmbTur.Location = new System.Drawing.Point(12, 96);
-        this.cmbTur.Name = "cmbTur";
-        this.cmbTur.Size = new System.Drawing.Size(264, 23);
-        this.cmbTur.TabIndex = 1;
+        // 
+        cmbTur.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        cmbTur.FormattingEnabled = true;
+        cmbTur.Location = new System.Drawing.Point(16, 116);
+        cmbTur.Name = "cmbTur";
+        cmbTur.Size = new System.Drawing.Size(130, 25);
+        cmbTur.TabIndex = 1;
+        // 
         // lblTarih
-        this.lblTarih.AutoSize = true;
-        this.lblTarih.Location = new System.Drawing.Point(12, 128);
-        this.lblTarih.Name = "lblTarih";
-        this.lblTarih.Text = "Tarih";
+        // 
+        lblTarih.AutoSize = true;
+        lblTarih.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblTarih.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblTarih.Text = "Tarih";
+        lblTarih.Location = new System.Drawing.Point(154, 96);
+        lblTarih.Name = "lblTarih";
+        // 
         // dtpTarih
-        this.dtpTarih.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-        this.dtpTarih.Location = new System.Drawing.Point(12, 146);
-        this.dtpTarih.Name = "dtpTarih";
-        this.dtpTarih.Size = new System.Drawing.Size(264, 23);
-        this.dtpTarih.TabIndex = 2;
+        // 
+        dtpTarih.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+        dtpTarih.Location = new System.Drawing.Point(154, 116);
+        dtpTarih.Name = "dtpTarih";
+        dtpTarih.Size = new System.Drawing.Size(130, 25);
+        dtpTarih.TabIndex = 2;
+        // 
         // lblKomite
-        this.lblKomite.AutoSize = true;
-        this.lblKomite.Location = new System.Drawing.Point(12, 178);
-        this.lblKomite.Name = "lblKomite";
-        this.lblKomite.Text = "Sorumlu komite";
+        // 
+        lblKomite.AutoSize = true;
+        lblKomite.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblKomite.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblKomite.Text = "Sorumlu komite";
+        lblKomite.Location = new System.Drawing.Point(16, 150);
+        lblKomite.Name = "lblKomite";
+        // 
         // cmbKomite
-        this.cmbKomite.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbKomite.FormattingEnabled = true;
-        this.cmbKomite.Location = new System.Drawing.Point(12, 196);
-        this.cmbKomite.Name = "cmbKomite";
-        this.cmbKomite.Size = new System.Drawing.Size(264, 23);
-        this.cmbKomite.TabIndex = 3;
+        // 
+        cmbKomite.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        cmbKomite.FormattingEnabled = true;
+        cmbKomite.Location = new System.Drawing.Point(16, 170);
+        cmbKomite.Name = "cmbKomite";
+        cmbKomite.Size = new System.Drawing.Size(268, 25);
+        cmbKomite.TabIndex = 3;
+        // 
         // btnEkle
-        this.btnEkle.BackColor = System.Drawing.Color.FromArgb(36, 64, 97);
-        this.btnEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnEkle.ForeColor = System.Drawing.Color.White;
-        this.btnEkle.Location = new System.Drawing.Point(12, 238);
-        this.btnEkle.Name = "btnEkle";
-        this.btnEkle.Size = new System.Drawing.Size(84, 30);
-        this.btnEkle.TabIndex = 4;
-        this.btnEkle.Text = "Planla";
-        this.btnEkle.Click += new System.EventHandler(this.BtnEkle_Click);
+        // 
+        btnEkle.FlatAppearance.BorderSize = 0;
+        btnEkle.BackColor = System.Drawing.Color.FromArgb(1, 80, 225);
+        btnEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        btnEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        btnEkle.ForeColor = System.Drawing.Color.White;
+        btnEkle.Text = "Planla";
+        btnEkle.UseVisualStyleBackColor = false;
+        btnEkle.Location = new System.Drawing.Point(16, 212);
+        btnEkle.Name = "btnEkle";
+        btnEkle.Size = new System.Drawing.Size(84, 34);
+        btnEkle.TabIndex = 4;
+        btnEkle.Click += BtnEkle_Click;
+        // 
         // btnGuncelle
-        this.btnGuncelle.Location = new System.Drawing.Point(102, 238);
-        this.btnGuncelle.Name = "btnGuncelle";
-        this.btnGuncelle.Size = new System.Drawing.Size(84, 30);
-        this.btnGuncelle.TabIndex = 5;
-        this.btnGuncelle.Text = "Güncelle";
-        this.btnGuncelle.UseVisualStyleBackColor = true;
-        this.btnGuncelle.Click += new System.EventHandler(this.BtnGuncelle_Click);
+        // 
+        btnGuncelle.FlatAppearance.BorderSize = 0;
+        btnGuncelle.BackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        btnGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        btnGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+        btnGuncelle.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        btnGuncelle.Text = "Güncelle";
+        btnGuncelle.UseVisualStyleBackColor = false;
+        btnGuncelle.Location = new System.Drawing.Point(108, 212);
+        btnGuncelle.Name = "btnGuncelle";
+        btnGuncelle.Size = new System.Drawing.Size(84, 34);
+        btnGuncelle.TabIndex = 5;
+        btnGuncelle.Click += BtnGuncelle_Click;
+        // 
         // btnTemizle
-        this.btnTemizle.Location = new System.Drawing.Point(192, 238);
-        this.btnTemizle.Name = "btnTemizle";
-        this.btnTemizle.Size = new System.Drawing.Size(84, 30);
-        this.btnTemizle.TabIndex = 6;
-        this.btnTemizle.Text = "Temizle";
-        this.btnTemizle.UseVisualStyleBackColor = true;
-        this.btnTemizle.Click += new System.EventHandler(this.BtnTemizle_Click);
+        // 
+        btnTemizle.FlatAppearance.BorderSize = 0;
+        btnTemizle.BackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        btnTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        btnTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+        btnTemizle.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        btnTemizle.Text = "Temizle";
+        btnTemizle.UseVisualStyleBackColor = false;
+        btnTemizle.Location = new System.Drawing.Point(200, 212);
+        btnTemizle.Name = "btnTemizle";
+        btnTemizle.Size = new System.Drawing.Size(84, 34);
+        btnTemizle.TabIndex = 6;
+        btnTemizle.Click += BtnTemizle_Click;
+        // 
         // btnTamamla
-        this.btnTamamla.Location = new System.Drawing.Point(12, 278);
-        this.btnTamamla.Name = "btnTamamla";
-        this.btnTamamla.Size = new System.Drawing.Size(264, 30);
-        this.btnTamamla.TabIndex = 7;
-        this.btnTamamla.Text = "Etkinliği tamamla";
-        this.btnTamamla.UseVisualStyleBackColor = true;
-        this.btnTamamla.Click += new System.EventHandler(this.BtnTamamla_Click);
-        // grpPuan
-        this.grpPuan.Location = new System.Drawing.Point(12, 354);
-        this.grpPuan.Name = "grpPuan";
-        this.grpPuan.Size = new System.Drawing.Size(290, 224);
-        this.grpPuan.Text = "Seçili etkinliğe puan ver";
+        // 
+        btnTamamla.FlatAppearance.BorderSize = 0;
+        btnTamamla.BackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        btnTamamla.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        btnTamamla.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+        btnTamamla.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        btnTamamla.Text = "Etkinliği tamamla";
+        btnTamamla.UseVisualStyleBackColor = false;
+        btnTamamla.Location = new System.Drawing.Point(16, 252);
+        btnTamamla.Name = "btnTamamla";
+        btnTamamla.Size = new System.Drawing.Size(268, 34);
+        btnTamamla.TabIndex = 7;
+        btnTamamla.Click += BtnTamamla_Click;
+        // 
+        // pnlPuan
+        // 
+        pnlPuan.Controls.Add(lblPuanBaslik);
+        pnlPuan.Controls.Add(lblUye);
+        pnlPuan.Controls.Add(cmbUye);
+        pnlPuan.Controls.Add(lblPuan);
+        pnlPuan.Controls.Add(nudPuan);
+        pnlPuan.Controls.Add(chkTekrar);
+        pnlPuan.Controls.Add(btnPuanVer);
+        pnlPuan.BackColor = System.Drawing.Color.White;
+        pnlPuan.Location = new System.Drawing.Point(20, 332);
+        pnlPuan.Name = "pnlPuan";
+        pnlPuan.Size = new System.Drawing.Size(300, 198);
+        // 
+        // lblPuanBaslik
+        // 
+        lblPuanBaslik.AutoSize = true;
+        lblPuanBaslik.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+        lblPuanBaslik.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        lblPuanBaslik.Text = "Seçili etkinliğe puan ver";
+        lblPuanBaslik.Location = new System.Drawing.Point(16, 12);
+        lblPuanBaslik.Name = "lblPuanBaslik";
+        // 
         // lblUye
-        this.lblUye.AutoSize = true;
-        this.lblUye.Location = new System.Drawing.Point(12, 28);
-        this.lblUye.Name = "lblUye";
-        this.lblUye.Text = "Puanı veren üye";
+        // 
+        lblUye.AutoSize = true;
+        lblUye.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblUye.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblUye.Text = "Puanı veren üye";
+        lblUye.Location = new System.Drawing.Point(16, 40);
+        lblUye.Name = "lblUye";
+        // 
         // cmbUye
-        this.cmbUye.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbUye.FormattingEnabled = true;
-        this.cmbUye.Location = new System.Drawing.Point(12, 46);
-        this.cmbUye.Name = "cmbUye";
-        this.cmbUye.Size = new System.Drawing.Size(264, 23);
-        this.cmbUye.TabIndex = 8;
+        // 
+        cmbUye.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        cmbUye.FormattingEnabled = true;
+        cmbUye.Location = new System.Drawing.Point(16, 60);
+        cmbUye.Name = "cmbUye";
+        cmbUye.Size = new System.Drawing.Size(268, 25);
+        cmbUye.TabIndex = 8;
+        // 
         // lblPuan
-        this.lblPuan.AutoSize = true;
-        this.lblPuan.Location = new System.Drawing.Point(12, 82);
-        this.lblPuan.Name = "lblPuan";
-        this.lblPuan.Text = "Puan (1-5)";
+        // 
+        lblPuan.AutoSize = true;
+        lblPuan.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblPuan.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblPuan.Text = "Puan (1-5)";
+        lblPuan.Location = new System.Drawing.Point(16, 94);
+        lblPuan.Name = "lblPuan";
+        // 
         // nudPuan
-        this.nudPuan.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
-        this.nudPuan.Value = new decimal(new int[] { 5, 0, 0, 0 });
-        this.nudPuan.Location = new System.Drawing.Point(12, 100);
-        this.nudPuan.Name = "nudPuan";
-        this.nudPuan.Size = new System.Drawing.Size(80, 23);
-        this.nudPuan.TabIndex = 9;
+        // 
+        nudPuan.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        nudPuan.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
+        nudPuan.Value = new decimal(new int[] { 5, 0, 0, 0 });
+        nudPuan.Location = new System.Drawing.Point(16, 114);
+        nudPuan.Name = "nudPuan";
+        nudPuan.Size = new System.Drawing.Size(80, 25);
+        nudPuan.TabIndex = 9;
+        // 
         // chkTekrar
-        this.chkTekrar.AutoSize = true;
-        this.chkTekrar.Checked = true;
-        this.chkTekrar.CheckState = System.Windows.Forms.CheckState.Checked;
-        this.chkTekrar.Location = new System.Drawing.Point(12, 138);
-        this.chkTekrar.Name = "chkTekrar";
-        this.chkTekrar.TabIndex = 10;
-        this.chkTekrar.Text = "Bu etkinlik tekrar edilsin";
+        // 
+        chkTekrar.AutoSize = true;
+        chkTekrar.Checked = true;
+        chkTekrar.CheckState = System.Windows.Forms.CheckState.Checked;
+        chkTekrar.Text = "Tekrar edilsin";
+        chkTekrar.Location = new System.Drawing.Point(110, 116);
+        chkTekrar.Name = "chkTekrar";
+        chkTekrar.TabIndex = 10;
+        // 
         // btnPuanVer
-        this.btnPuanVer.BackColor = System.Drawing.Color.FromArgb(36, 64, 97);
-        this.btnPuanVer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-        this.btnPuanVer.ForeColor = System.Drawing.Color.White;
-        this.btnPuanVer.Location = new System.Drawing.Point(12, 176);
-        this.btnPuanVer.Name = "btnPuanVer";
-        this.btnPuanVer.Size = new System.Drawing.Size(264, 30);
-        this.btnPuanVer.TabIndex = 11;
-        this.btnPuanVer.Text = "Puanı kaydet";
-        this.btnPuanVer.Click += new System.EventHandler(this.BtnPuanVer_Click);
+        // 
+        btnPuanVer.FlatAppearance.BorderSize = 0;
+        btnPuanVer.BackColor = System.Drawing.Color.FromArgb(1, 80, 225);
+        btnPuanVer.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+        btnPuanVer.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        btnPuanVer.ForeColor = System.Drawing.Color.White;
+        btnPuanVer.Text = "Puanı kaydet";
+        btnPuanVer.UseVisualStyleBackColor = false;
+        btnPuanVer.Location = new System.Drawing.Point(16, 152);
+        btnPuanVer.Name = "btnPuanVer";
+        btnPuanVer.Size = new System.Drawing.Size(268, 34);
+        btnPuanVer.TabIndex = 11;
+        btnPuanVer.Click += BtnPuanVer_Click;
+        // 
+        // pnlListe
+        // 
+        pnlListe.Controls.Add(lblAra);
+        pnlListe.Controls.Add(txtAra);
+        pnlListe.Controls.Add(cmbDurumFiltre);
+        pnlListe.Controls.Add(dgvEtkinlikler);
+        pnlListe.Controls.Add(lblRapor);
+        pnlListe.Controls.Add(dgvPuanlar);
+        pnlListe.Controls.Add(lblMesaj);
+        pnlListe.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+        pnlListe.BackColor = System.Drawing.Color.White;
+        pnlListe.Location = new System.Drawing.Point(332, 20);
+        pnlListe.Name = "pnlListe";
+        pnlListe.Size = new System.Drawing.Size(618, 510);
+        // 
         // lblAra
-        this.lblAra.AutoSize = true;
-        this.lblAra.Location = new System.Drawing.Point(316, 15);
-        this.lblAra.Name = "lblAra";
-        this.lblAra.Text = "Ara";
+        // 
+        lblAra.AutoSize = true;
+        lblAra.Font = new System.Drawing.Font("Segoe UI", 9F);
+        lblAra.ForeColor = System.Drawing.Color.FromArgb(91, 103, 122);
+        lblAra.Text = "Ara";
+        lblAra.Location = new System.Drawing.Point(16, 20);
+        lblAra.Name = "lblAra";
+        // 
         // txtAra
-        this.txtAra.Location = new System.Drawing.Point(346, 12);
-        this.txtAra.Name = "txtAra";
-        this.txtAra.Size = new System.Drawing.Size(200, 23);
-        this.txtAra.TabIndex = 12;
-        this.txtAra.TextChanged += new System.EventHandler(this.FiltreDegisti);
+        // 
+        txtAra.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+        txtAra.MaxLength = 100;
+        txtAra.Location = new System.Drawing.Point(46, 16);
+        txtAra.Name = "txtAra";
+        txtAra.Size = new System.Drawing.Size(170, 25);
+        txtAra.TabIndex = 12;
+        txtAra.TextChanged += FiltreDegisti;
+        // 
         // cmbDurumFiltre
-        this.cmbDurumFiltre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbDurumFiltre.FormattingEnabled = true;
-        this.cmbDurumFiltre.Location = new System.Drawing.Point(558, 12);
-        this.cmbDurumFiltre.Name = "cmbDurumFiltre";
-        this.cmbDurumFiltre.Size = new System.Drawing.Size(140, 23);
-        this.cmbDurumFiltre.TabIndex = 13;
-        this.cmbDurumFiltre.SelectedIndexChanged += new System.EventHandler(this.FiltreDegisti);
-        // colEtkinliklerAd
-        this.colEtkinliklerAd.DataPropertyName = "Ad";
-        this.colEtkinliklerAd.FillWeight = 160F;
-        this.colEtkinliklerAd.HeaderText = "Etkinlik";
-        this.colEtkinliklerAd.Name = "colEtkinliklerAd";
-        this.colEtkinliklerAd.ReadOnly = true;
-        // colEtkinliklerTur
-        this.colEtkinliklerTur.DataPropertyName = "TurAdi";
-        this.colEtkinliklerTur.FillWeight = 65F;
-        this.colEtkinliklerTur.HeaderText = "Tür";
-        this.colEtkinliklerTur.Name = "colEtkinliklerTur";
-        this.colEtkinliklerTur.ReadOnly = true;
-        // colEtkinliklerTarih
-        this.colEtkinliklerTarih.DataPropertyName = "Tarih";
-        this.colEtkinliklerTarih.DefaultCellStyle.Format = "d";
-        this.colEtkinliklerTarih.FillWeight = 80F;
-        this.colEtkinliklerTarih.HeaderText = "Tarih";
-        this.colEtkinliklerTarih.Name = "colEtkinliklerTarih";
-        this.colEtkinliklerTarih.ReadOnly = true;
-        // colEtkinliklerKomite
-        this.colEtkinliklerKomite.DataPropertyName = "KomiteAdi";
-        this.colEtkinliklerKomite.FillWeight = 100F;
-        this.colEtkinliklerKomite.HeaderText = "Komite";
-        this.colEtkinliklerKomite.Name = "colEtkinliklerKomite";
-        this.colEtkinliklerKomite.ReadOnly = true;
-        // colEtkinliklerDurum
-        this.colEtkinliklerDurum.DataPropertyName = "DurumMetni";
-        this.colEtkinliklerDurum.FillWeight = 90F;
-        this.colEtkinliklerDurum.HeaderText = "Durum";
-        this.colEtkinliklerDurum.Name = "colEtkinliklerDurum";
-        this.colEtkinliklerDurum.ReadOnly = true;
+        // 
+        cmbDurumFiltre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        cmbDurumFiltre.FormattingEnabled = true;
+        cmbDurumFiltre.Location = new System.Drawing.Point(228, 16);
+        cmbDurumFiltre.Name = "cmbDurumFiltre";
+        cmbDurumFiltre.Size = new System.Drawing.Size(150, 25);
+        cmbDurumFiltre.TabIndex = 13;
+        cmbDurumFiltre.SelectedIndexChanged += FiltreDegisti;
+        // 
         // dgvEtkinlikler
-        this.dgvEtkinlikler.AllowUserToAddRows = false;
-        this.dgvEtkinlikler.AllowUserToDeleteRows = false;
-        this.dgvEtkinlikler.AllowUserToResizeRows = false;
-        this.dgvEtkinlikler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-        this.dgvEtkinlikler.BackgroundColor = System.Drawing.Color.White;
-        this.dgvEtkinlikler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        this.dgvEtkinlikler.MultiSelect = false;
-        this.dgvEtkinlikler.ReadOnly = true;
-        this.dgvEtkinlikler.RowHeadersVisible = false;
-        this.dgvEtkinlikler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        this.dgvEtkinlikler.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colEtkinliklerAd, this.colEtkinliklerTur, this.colEtkinliklerTarih, this.colEtkinliklerKomite, this.colEtkinliklerDurum });
-        this.dgvEtkinlikler.Anchor = (System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right);
-        this.dgvEtkinlikler.Location = new System.Drawing.Point(316, 46);
-        this.dgvEtkinlikler.Name = "dgvEtkinlikler";
-        this.dgvEtkinlikler.Size = new System.Drawing.Size(772, 296);
-        this.dgvEtkinlikler.TabIndex = 14;
-        this.dgvEtkinlikler.SelectionChanged += new System.EventHandler(this.SecimDegisti);
+        // 
+        dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        dataGridViewCellStyle1.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
+        dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+        dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(217, 231, 255);
+        dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dgvEtkinlikler.AllowUserToAddRows = false;
+        dgvEtkinlikler.AllowUserToDeleteRows = false;
+        dgvEtkinlikler.AllowUserToResizeRows = false;
+        dgvEtkinlikler.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+        dgvEtkinlikler.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+        dgvEtkinlikler.BackgroundColor = System.Drawing.Color.White;
+        dgvEtkinlikler.BorderStyle = System.Windows.Forms.BorderStyle.None;
+        dgvEtkinlikler.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvEtkinlikler.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+        dgvEtkinlikler.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+        dgvEtkinlikler.ColumnHeadersHeight = 34;
+        dgvEtkinlikler.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+        dgvEtkinlikler.DefaultCellStyle = dataGridViewCellStyle2;
+        dgvEtkinlikler.EnableHeadersVisualStyles = false;
+        dgvEtkinlikler.GridColor = System.Drawing.Color.FromArgb(224, 230, 242);
+        dgvEtkinlikler.MultiSelect = false;
+        dgvEtkinlikler.ReadOnly = true;
+        dgvEtkinlikler.RowHeadersVisible = false;
+        dgvEtkinlikler.RowTemplate.Height = 30;
+        dgvEtkinlikler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+        dgvEtkinlikler.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { colEtkinliklerAd, colEtkinliklerTur, colEtkinliklerTarih, colEtkinliklerKomite, colEtkinliklerDurum });
+        dgvEtkinlikler.Location = new System.Drawing.Point(16, 56);
+        dgvEtkinlikler.Name = "dgvEtkinlikler";
+        dgvEtkinlikler.Size = new System.Drawing.Size(586, 226);
+        dgvEtkinlikler.TabIndex = 14;
+        dgvEtkinlikler.SelectionChanged += SecimDegisti;
+        // 
+        // colEtkinliklerAd
+        // 
+        colEtkinliklerAd.DataPropertyName = "Ad";
+        colEtkinliklerAd.FillWeight = 160F;
+        colEtkinliklerAd.HeaderText = "Etkinlik";
+        colEtkinliklerAd.Name = "colEtkinliklerAd";
+        colEtkinliklerAd.ReadOnly = true;
+        // 
+        // colEtkinliklerTur
+        // 
+        colEtkinliklerTur.DataPropertyName = "TurAdi";
+        colEtkinliklerTur.FillWeight = 65F;
+        colEtkinliklerTur.HeaderText = "Tür";
+        colEtkinliklerTur.Name = "colEtkinliklerTur";
+        colEtkinliklerTur.ReadOnly = true;
+        // 
+        // colEtkinliklerTarih
+        // 
+        colEtkinliklerTarih.DataPropertyName = "Tarih";
+        dataGridViewCellStyle3.Format = "d";
+        colEtkinliklerTarih.DefaultCellStyle = dataGridViewCellStyle3;
+        colEtkinliklerTarih.FillWeight = 80F;
+        colEtkinliklerTarih.HeaderText = "Tarih";
+        colEtkinliklerTarih.Name = "colEtkinliklerTarih";
+        colEtkinliklerTarih.ReadOnly = true;
+        // 
+        // colEtkinliklerKomite
+        // 
+        colEtkinliklerKomite.DataPropertyName = "KomiteAdi";
+        colEtkinliklerKomite.FillWeight = 100F;
+        colEtkinliklerKomite.HeaderText = "Komite";
+        colEtkinliklerKomite.Name = "colEtkinliklerKomite";
+        colEtkinliklerKomite.ReadOnly = true;
+        // 
+        // colEtkinliklerDurum
+        // 
+        colEtkinliklerDurum.DataPropertyName = "DurumMetni";
+        colEtkinliklerDurum.FillWeight = 90F;
+        colEtkinliklerDurum.HeaderText = "Durum";
+        colEtkinliklerDurum.Name = "colEtkinliklerDurum";
+        colEtkinliklerDurum.ReadOnly = true;
+        // 
         // lblRapor
-        this.lblRapor.AutoSize = false;
-        this.lblRapor.Anchor = (System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right);
-        this.lblRapor.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-        this.lblRapor.Location = new System.Drawing.Point(316, 352);
-        this.lblRapor.Name = "lblRapor";
-        this.lblRapor.Size = new System.Drawing.Size(772, 40);
-        this.lblRapor.Text = "";
-        // colPuanlarUye
-        this.colPuanlarUye.FillWeight = 160F;
-        this.colPuanlarUye.HeaderText = "Üye";
-        this.colPuanlarUye.Name = "colPuanlarUye";
-        this.colPuanlarUye.ReadOnly = true;
-        // colPuanlarPuan
-        this.colPuanlarPuan.FillWeight = 60F;
-        this.colPuanlarPuan.HeaderText = "Puan";
-        this.colPuanlarPuan.Name = "colPuanlarPuan";
-        this.colPuanlarPuan.ReadOnly = true;
-        // colPuanlarTekrar
-        this.colPuanlarTekrar.FillWeight = 100F;
-        this.colPuanlarTekrar.HeaderText = "Tekrar edilsin mi?";
-        this.colPuanlarTekrar.Name = "colPuanlarTekrar";
-        this.colPuanlarTekrar.ReadOnly = true;
+        // 
+        lblRapor.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+        lblRapor.AutoSize = false;
+        lblRapor.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+        lblRapor.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        lblRapor.Text = "";
+        lblRapor.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        lblRapor.Location = new System.Drawing.Point(16, 292);
+        lblRapor.Name = "lblRapor";
+        lblRapor.Size = new System.Drawing.Size(586, 44);
+        // 
         // dgvPuanlar
-        this.dgvPuanlar.AllowUserToAddRows = false;
-        this.dgvPuanlar.AllowUserToDeleteRows = false;
-        this.dgvPuanlar.AllowUserToResizeRows = false;
-        this.dgvPuanlar.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-        this.dgvPuanlar.BackgroundColor = System.Drawing.Color.White;
-        this.dgvPuanlar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        this.dgvPuanlar.MultiSelect = false;
-        this.dgvPuanlar.ReadOnly = true;
-        this.dgvPuanlar.RowHeadersVisible = false;
-        this.dgvPuanlar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        this.dgvPuanlar.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { this.colPuanlarUye, this.colPuanlarPuan, this.colPuanlarTekrar });
-        this.dgvPuanlar.Anchor = (System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right);
-        this.dgvPuanlar.Location = new System.Drawing.Point(316, 398);
-        this.dgvPuanlar.Name = "dgvPuanlar";
-        this.dgvPuanlar.Size = new System.Drawing.Size(772, 180);
-        this.dgvPuanlar.TabIndex = 15;
+        // 
+        dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+        dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(230, 237, 252);
+        dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+        dataGridViewCellStyle5.Font = new System.Drawing.Font("Segoe UI", 9.5F);
+        dataGridViewCellStyle5.ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(217, 231, 255);
+        dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+        dgvPuanlar.AllowUserToAddRows = false;
+        dgvPuanlar.AllowUserToDeleteRows = false;
+        dgvPuanlar.AllowUserToResizeRows = false;
+        dgvPuanlar.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+        dgvPuanlar.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+        dgvPuanlar.BackgroundColor = System.Drawing.Color.White;
+        dgvPuanlar.BorderStyle = System.Windows.Forms.BorderStyle.None;
+        dgvPuanlar.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.SingleHorizontal;
+        dgvPuanlar.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+        dgvPuanlar.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+        dgvPuanlar.ColumnHeadersHeight = 34;
+        dgvPuanlar.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+        dgvPuanlar.DefaultCellStyle = dataGridViewCellStyle5;
+        dgvPuanlar.EnableHeadersVisualStyles = false;
+        dgvPuanlar.GridColor = System.Drawing.Color.FromArgb(224, 230, 242);
+        dgvPuanlar.MultiSelect = false;
+        dgvPuanlar.ReadOnly = true;
+        dgvPuanlar.RowHeadersVisible = false;
+        dgvPuanlar.RowTemplate.Height = 30;
+        dgvPuanlar.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+        dgvPuanlar.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { colPuanlarUye, colPuanlarPuan, colPuanlarTekrar });
+        dgvPuanlar.Location = new System.Drawing.Point(16, 342);
+        dgvPuanlar.Name = "dgvPuanlar";
+        dgvPuanlar.Size = new System.Drawing.Size(586, 126);
+        dgvPuanlar.TabIndex = 15;
+        // 
+        // colPuanlarUye
+        // 
+        colPuanlarUye.FillWeight = 160F;
+        colPuanlarUye.HeaderText = "Üye";
+        colPuanlarUye.Name = "colPuanlarUye";
+        colPuanlarUye.ReadOnly = true;
+        // 
+        // colPuanlarPuan
+        // 
+        colPuanlarPuan.FillWeight = 60F;
+        colPuanlarPuan.HeaderText = "Puan";
+        colPuanlarPuan.Name = "colPuanlarPuan";
+        colPuanlarPuan.ReadOnly = true;
+        // 
+        // colPuanlarTekrar
+        // 
+        colPuanlarTekrar.FillWeight = 100F;
+        colPuanlarTekrar.HeaderText = "Tekrar edilsin mi?";
+        colPuanlarTekrar.Name = "colPuanlarTekrar";
+        colPuanlarTekrar.ReadOnly = true;
+        // 
         // lblMesaj
-        this.lblMesaj.AutoSize = false;
-        this.lblMesaj.Anchor = (System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right);
-        this.lblMesaj.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-        this.lblMesaj.Location = new System.Drawing.Point(12, 588);
-        this.lblMesaj.Name = "lblMesaj";
-        this.lblMesaj.Size = new System.Drawing.Size(1076, 24);
-        this.lblMesaj.Text = "";
-        this.grpEtkinlik.Controls.Add(this.lblAd);
-        this.grpEtkinlik.Controls.Add(this.txtAd);
-        this.grpEtkinlik.Controls.Add(this.lblTur);
-        this.grpEtkinlik.Controls.Add(this.cmbTur);
-        this.grpEtkinlik.Controls.Add(this.lblTarih);
-        this.grpEtkinlik.Controls.Add(this.dtpTarih);
-        this.grpEtkinlik.Controls.Add(this.lblKomite);
-        this.grpEtkinlik.Controls.Add(this.cmbKomite);
-        this.grpEtkinlik.Controls.Add(this.btnEkle);
-        this.grpEtkinlik.Controls.Add(this.btnGuncelle);
-        this.grpEtkinlik.Controls.Add(this.btnTemizle);
-        this.grpEtkinlik.Controls.Add(this.btnTamamla);
-        this.grpPuan.Controls.Add(this.lblUye);
-        this.grpPuan.Controls.Add(this.cmbUye);
-        this.grpPuan.Controls.Add(this.lblPuan);
-        this.grpPuan.Controls.Add(this.nudPuan);
-        this.grpPuan.Controls.Add(this.chkTekrar);
-        this.grpPuan.Controls.Add(this.btnPuanVer);
+        // 
+        lblMesaj.Anchor = System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
+        lblMesaj.AutoSize = false;
+        lblMesaj.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+        lblMesaj.ForeColor = System.Drawing.Color.FromArgb(1, 80, 225);
+        lblMesaj.Text = "";
+        lblMesaj.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        lblMesaj.Location = new System.Drawing.Point(16, 476);
+        lblMesaj.Name = "lblMesaj";
+        lblMesaj.Size = new System.Drawing.Size(586, 26);
+        // 
         // EtkinlikFormu
-        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
-        this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-        this.ClientSize = new System.Drawing.Size(1100, 620);
-        this.Controls.Add(this.grpEtkinlik);
-        this.Controls.Add(this.grpPuan);
-        this.Controls.Add(this.lblAra);
-        this.Controls.Add(this.txtAra);
-        this.Controls.Add(this.cmbDurumFiltre);
-        this.Controls.Add(this.dgvEtkinlikler);
-        this.Controls.Add(this.lblRapor);
-        this.Controls.Add(this.dgvPuanlar);
-        this.Controls.Add(this.lblMesaj);
-        this.Font = new System.Drawing.Font("Segoe UI", 9F);
-        this.MinimumSize = new System.Drawing.Size(1116, 659);
-        this.Name = "EtkinlikFormu";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-        this.Text = "Etkinlikler ve puanlar";
-
-        ((System.ComponentModel.ISupportInitialize)(this.dgvEtkinlikler)).EndInit();
-        ((System.ComponentModel.ISupportInitialize)(this.dgvPuanlar)).EndInit();
-        this.grpEtkinlik.ResumeLayout(false);
-        this.grpEtkinlik.PerformLayout();
-        this.grpPuan.ResumeLayout(false);
-        this.grpPuan.PerformLayout();
-        this.ResumeLayout(false);
-        this.PerformLayout();
+        // 
+        AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+        AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
+        BackColor = System.Drawing.Color.FromArgb(246, 247, 251);
+        ClientSize = new System.Drawing.Size(970, 550);
+        Controls.Add(pnlEtkinlik);
+        Controls.Add(pnlPuan);
+        Controls.Add(pnlListe);
+        Font = new System.Drawing.Font("Segoe UI", 10F);
+        ForeColor = System.Drawing.Color.FromArgb(15, 30, 49);
+        AutoScroll = true;
+        AutoScrollMinSize = new System.Drawing.Size(760, 540);
+        Name = "EtkinlikFormu";
+        Text = "Etkinlikler ve puanlar";
+        pnlEtkinlik.ResumeLayout(false);
+        pnlEtkinlik.PerformLayout();
+        pnlPuan.ResumeLayout(false);
+        pnlPuan.PerformLayout();
+        pnlListe.ResumeLayout(false);
+        pnlListe.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)nudPuan).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dgvEtkinlikler).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dgvPuanlar).EndInit();
+        ResumeLayout(false);
     }
 
     #endregion
 
-    private System.Windows.Forms.GroupBox grpEtkinlik;
+    private System.Windows.Forms.Panel pnlEtkinlik;
+    private System.Windows.Forms.Label lblEtkinlikBaslik;
     private System.Windows.Forms.Label lblAd;
     private System.Windows.Forms.TextBox txtAd;
     private System.Windows.Forms.Label lblTur;
@@ -367,26 +572,28 @@ partial class EtkinlikFormu
     private System.Windows.Forms.Button btnGuncelle;
     private System.Windows.Forms.Button btnTemizle;
     private System.Windows.Forms.Button btnTamamla;
-    private System.Windows.Forms.GroupBox grpPuan;
+    private System.Windows.Forms.Panel pnlPuan;
+    private System.Windows.Forms.Label lblPuanBaslik;
     private System.Windows.Forms.Label lblUye;
     private System.Windows.Forms.ComboBox cmbUye;
     private System.Windows.Forms.Label lblPuan;
     private System.Windows.Forms.NumericUpDown nudPuan;
     private System.Windows.Forms.CheckBox chkTekrar;
     private System.Windows.Forms.Button btnPuanVer;
+    private System.Windows.Forms.Panel pnlListe;
     private System.Windows.Forms.Label lblAra;
     private System.Windows.Forms.TextBox txtAra;
     private System.Windows.Forms.ComboBox cmbDurumFiltre;
-    private System.Windows.Forms.DataGridView dgvEtkinlikler;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerAd;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerTur;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerTarih;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerKomite;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerDurum;
+    private System.Windows.Forms.DataGridView dgvEtkinlikler;
     private System.Windows.Forms.Label lblRapor;
-    private System.Windows.Forms.DataGridView dgvPuanlar;
     private System.Windows.Forms.DataGridViewTextBoxColumn colPuanlarUye;
     private System.Windows.Forms.DataGridViewTextBoxColumn colPuanlarPuan;
     private System.Windows.Forms.DataGridViewTextBoxColumn colPuanlarTekrar;
+    private System.Windows.Forms.DataGridView dgvPuanlar;
     private System.Windows.Forms.Label lblMesaj;
 }
