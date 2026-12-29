@@ -17,8 +17,21 @@ public class BellekGeribildirimDeposu : IGeribildirimDeposu
         Ekle(new Geribildirim(0, 1, uyeler[0], 5, true));
         Ekle(new Geribildirim(0, 1, uyeler[2], 4, true));
         Ekle(new Geribildirim(0, 1, uyeler[3], 4, false));
+        Ekle(new Geribildirim(0, 1, uyeler[6], 5, true));
+        Ekle(new Geribildirim(0, 1, uyeler[9], 5, true));
+        Ekle(new Geribildirim(0, 1, uyeler[12], 3, false));
+        Ekle(new Geribildirim(0, 1, uyeler[14], 4, true));
+        Ekle(new Geribildirim(0, 1, uyeler[17], 5, true));
+        Ekle(new Geribildirim(0, 1, uyeler[21], 4, true));
+        Ekle(new Geribildirim(0, 1, uyeler[23], 4, true));
         Ekle(new Geribildirim(0, 2, uyeler[1], 5, true));
         Ekle(new Geribildirim(0, 2, uyeler[4], 4, false));
+        Ekle(new Geribildirim(0, 2, uyeler[8], 5, true));
+        Ekle(new Geribildirim(0, 2, uyeler[11], 4, false));
+        Ekle(new Geribildirim(0, 2, uyeler[15], 5, true));
+        Ekle(new Geribildirim(0, 2, uyeler[18], 5, true));
+        Ekle(new Geribildirim(0, 2, uyeler[19], 4, false));
+        Ekle(new Geribildirim(0, 2, uyeler[25], 4, false));
     }
 
     public Geribildirim[] Listele(Etkinlik etkinlik)

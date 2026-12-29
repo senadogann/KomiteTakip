@@ -1,32 +1,52 @@
 using System;
+using System.Drawing;
 using System.Windows.Forms;
 using KomiteTakip.BLL;
-using KomiteTakip.Entities;
 
 namespace KomiteTakip.UI;
 
 public partial class AnaForm : Form
 {
-    // Tek servis nesnesi burada oluşur, diğer formlara kurucuyla verilir.
+    private readonly Color _normalRenk = Color.FromArgb(15, 30, 49);
+    private readonly Color _seciliRenk = Color.FromArgb(1, 80, 225);
+
+    // Tek servis nesnesi burada oluşur, diğer ekranlara kurucuyla verilir.
     private readonly Servisler _servis = new();
+    private Form? _acikEkran;
 
     public AnaForm()
     {
         InitializeComponent();
-        Yenile();
+        lblKayitYeri.Text = "Kayıt yeri: " + _servis.KayitYeri;
+        AnaEkraniAc();
+    }
+
+    private void AnaEkraniAc()
+    {
+        try
+        {
+            EkraniAc(new AnaEkranFormu(_servis), btnAnaEkran);
+        }
+        catch (Exception hata)
+        {
+            MessageBox.Show(Servisler.HataAciklamasi(hata));
+        }
+    }
+
+    private void BtnAnaEkran_Click(object? sender, EventArgs e)
+    {
+        AnaEkraniAc();
     }
 
     private void BtnUyeler_Click(object? sender, EventArgs e)
     {
         try
         {
-            using var pencere = new UyeFormu(_servis);
-            pencere.ShowDialog(this);
-            Yenile();
+            EkraniAc(new UyeFormu(_servis), btnUyeler);
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = Servisler.HataAciklamasi(hata);
+            MessageBox.Show(Servisler.HataAciklamasi(hata));
         }
     }
 
@@ -34,13 +54,11 @@ public partial class AnaForm : Form
     {
         try
         {
-            using var pencere = new GorevFormu(_servis);
-            pencere.ShowDialog(this);
-            Yenile();
+            EkraniAc(new GorevFormu(_servis), btnGorevler);
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = Servisler.HataAciklamasi(hata);
+            MessageBox.Show(Servisler.HataAciklamasi(hata));
         }
     }
 
@@ -48,33 +66,34 @@ public partial class AnaForm : Form
     {
         try
         {
-            using var pencere = new EtkinlikFormu(_servis);
-            pencere.ShowDialog(this);
-            Yenile();
+            EkraniAc(new EtkinlikFormu(_servis), btnEtkinlikler);
         }
         catch (Exception hata)
         {
-            lblMesaj.Text = Servisler.HataAciklamasi(hata);
+            MessageBox.Show(Servisler.HataAciklamasi(hata));
         }
     }
 
-    private void Yenile()
+    // Ekranı ayrı pencere olarak değil, sağdaki panelin içinde açar.
+    private void EkraniAc(Form ekran, Button secilen)
     {
-        try
-        {
-            dgvGeciken.Rows.Clear();
-            foreach (Gorev gorev in _servis.Gorev.Filtrele(0, "", true))
-                dgvGeciken.Rows.Add(gorev.Baslik, gorev.UyeAdi, gorev.KomiteAdi, gorev.SonTarih);
+        if (_acikEkran != null)
+            _acikEkran.Close();
 
-            dgvYuk.Rows.Clear();
-            foreach (Uye uye in _servis.Uye.AktifleriListele())
-                dgvYuk.Rows.Add(uye.AdSoyad, uye.KomiteAdi, _servis.Gorev.AcikGorevSayisi(uye));
+        ekran.TopLevel = false; // Ayrı pencere olmasın, panelin içine girebilsin.
+        ekran.FormBorderStyle = FormBorderStyle.None;
+        ekran.Dock = DockStyle.Fill;
+        pnlIcerik.Controls.Add(ekran);
+        ekran.Show();
+        _acikEkran = ekran;
 
-            lblMesaj.Text = "Kayıt yeri: " + _servis.KayitYeri;
-        }
-        catch (Exception hata)
-        {
-            lblMesaj.Text = Servisler.HataAciklamasi(hata);
-        }
+        // Üst başlığı ve menüde seçili düğmeyi günceller.
+        lblBaslik.Text = secilen.Text;
+        btnAnaEkran.BackColor = _normalRenk;
+        btnUyeler.BackColor = _normalRenk;
+        btnGorevler.BackColor = _normalRenk;
+        btnEtkinlikler.BackColor = _normalRenk;
+        secilen.BackColor = _seciliRenk;
+        pnlSecim.Top = secilen.Top;
     }
 }
