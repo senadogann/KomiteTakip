@@ -16,6 +16,7 @@ public class BellekKomiteDeposu : IKomiteDeposu
         Ekle(new Komite(0, "Sosyal Medya"));
         Ekle(new Komite(0, "Sponsorluk"));
         Ekle(new Komite(0, "AR-GE"));
+        Ekle(new Komite(0, "Sosyal Sorumluluk"));
     }
 
     public Komite[] Listele()

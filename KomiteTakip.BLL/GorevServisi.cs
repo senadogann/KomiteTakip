@@ -105,8 +105,14 @@ public class GorevServisi
 
     public int AcikGorevSayisi(Uye uye)
     {
+        return ListedenSay(_gorevler.Listele(), uye);
+    }
+
+    // Ekranda bütün üyeler gösterilirken görevler bir kez okunur, sonra bu listeden sayılır.
+    public int ListedenSay(Gorev[] gorevler, Uye uye)
+    {
         int sayi = 0;
-        foreach (Gorev gorev in _gorevler.Listele())
+        foreach (Gorev gorev in gorevler)
         {
             if (gorev.Acik && gorev.AtananUye.Id == uye.Id)
                 sayi++;

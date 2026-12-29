@@ -57,8 +57,9 @@ public partial class GorevFormu : Form
         dgvGorevler.CurrentCell = null;
 
         dgvYuk.Rows.Clear();
+        Gorev[] tumGorevler = _servis.Gorev.Filtrele(0, "", false);
         foreach (Uye uye in _servis.Uye.AktifleriListele())
-            dgvYuk.Rows.Add(uye.AdSoyad, _servis.Gorev.AcikGorevSayisi(uye));
+            dgvYuk.Rows.Add(uye.AdSoyad, _servis.Gorev.ListedenSay(tumGorevler, uye));
     }
 
     private Gorev? SeciliGorev()
