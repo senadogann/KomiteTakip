@@ -15,6 +15,7 @@ public class BellekGorevDeposu : IGorevDeposu
     {
         Uye[] uyeler = uyeDeposu.Listele();
         Etkinlik karaoke = etkinlikDeposu.Listele()[0];
+        Etkinlik atolye = etkinlikDeposu.Listele()[1];
         Etkinlik oyun = etkinlikDeposu.Listele()[2];
 
         Ekle(new Gorev(0, "Mekânla görüş", uyeler[0], oyun, new DateTime(2027, 1, 8), GorevDurumu.DevamEdiyor));
@@ -24,6 +25,15 @@ public class BellekGorevDeposu : IGorevDeposu
         Ekle(new Gorev(0, "Duyuru afişini hazırla", uyeler[2], oyun, new DateTime(2026, 12, 27), GorevDurumu.DevamEdiyor));
         Ekle(new Gorev(0, "Karaoke afişini hazırla", uyeler[2], karaoke, new DateTime(2026, 12, 9), GorevDurumu.Tamamlandi));
         Ekle(new Gorev(0, "Sponsorlarla görüş", uyeler[3], oyun, new DateTime(2027, 1, 9), GorevDurumu.Atandi));
+        Ekle(new Gorev(0, "Hikâye paylaşımlarını planla", uyeler[10], oyun, new DateTime(2027, 1, 13), GorevDurumu.DevamEdiyor));
+        Ekle(new Gorev(0, "İkramlık için teklif al", uyeler[13], oyun, new DateTime(2027, 1, 11), GorevDurumu.DevamEdiyor));
+        Ekle(new Gorev(0, "Katılım formunu hazırla", uyeler[17], oyun, new DateTime(2027, 1, 6), GorevDurumu.DevamEdiyor));
+        Ekle(new Gorev(0, "Anket sorularını yaz", uyeler[20], oyun, new DateTime(2026, 12, 28), GorevDurumu.Atandi));
+        Ekle(new Gorev(0, "Davetli listesini çıkar", uyeler[24], oyun, new DateTime(2027, 1, 7), GorevDurumu.Atandi));
+        Ekle(new Gorev(0, "Sandalye sayısını belirle", uyeler[6], oyun, new DateTime(2027, 1, 16), GorevDurumu.Atandi));
+        Ekle(new Gorev(0, "Ses sistemini ayarla", uyeler[7], karaoke, new DateTime(2026, 12, 12), GorevDurumu.Tamamlandi));
+        Ekle(new Gorev(0, "Karaoke duyurusunu paylaş", uyeler[11], karaoke, new DateTime(2026, 12, 10), GorevDurumu.Tamamlandi));
+        Ekle(new Gorev(0, "Atölye sunumunu hazırla", uyeler[18], atolye, new DateTime(2026, 12, 20), GorevDurumu.Tamamlandi));
     }
 
     public Gorev[] Listele()
