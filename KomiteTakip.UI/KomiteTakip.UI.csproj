@@ -11,7 +11,7 @@
     <ProjectReference Include="..\KomiteTakip.BLL\KomiteTakip.BLL.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- ayarlar.json depoda yoktur; varsa programın yanına kopyalanır. -->
-    <None Update="ayarlar.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- ayarlar.txt depoda yoktur; varsa programın yanına kopyalanır. -->
+    <None Update="ayarlar.txt" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

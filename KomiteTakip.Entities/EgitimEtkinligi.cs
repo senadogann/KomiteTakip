@@ -1,26 +1,19 @@
 using System;
-using System.Collections.Generic;
 
 namespace KomiteTakip.Entities;
 
-/// <summary>
-/// Atölye, seminer gibi eğitim etkinlikleri. Ölçüt: makul bir puan ve
-/// katılımcıların yarısından fazlasının tekrar istemesi.
-/// </summary>
+// Atölye, seminer gibi etkinlikler. Ölçüt: makul bir puan ve
+// puan verenlerin yarısından fazlasının tekrar istemesi.
 public class EgitimEtkinligi : Etkinlik
 {
-    private const double EnAzOrtalama = 3.5;
-
     public override string TurAdi => "Eğitim";
 
-    public EgitimEtkinligi(int id, string ad, DateTime tarih, Komite sorumluKomite, bool tamamlandi = false)
-        : base(id, ad, tarih, sorumluKomite, tamamlandi)
-    {
-    }
+    public EgitimEtkinligi(int id, string ad, DateTime tarih, Komite komite, bool tamamlandi)
+        : base(id, ad, tarih, komite, tamamlandi) { }
 
-    public override bool TekrarOnerilirMi(List<Geribildirim> geribildirimler)
+    public override bool TekrarOnerilirMi(Geribildirim[] puanlar)
     {
-        return OrtalamaPuan(geribildirimler) >= EnAzOrtalama
-            && TekrarOrani(geribildirimler) > 0.5;
+        return OrtalamaPuan(puanlar) >= 3.5
+            && TekrarIsteyenSayisi(puanlar) * 2 > puanlar.Length;
     }
 }

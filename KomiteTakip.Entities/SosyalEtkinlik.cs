@@ -1,22 +1,17 @@
 using System;
-using System.Collections.Generic;
 
 namespace KomiteTakip.Entities;
 
-/// <summary>Karaoke, piknik gibi eğlence etkinlikleri. Ölçüt: beğeni puanı.</summary>
+// Karaoke, piknik gibi eğlence etkinlikleri. Ölçüt: beğeni puanı.
 public class SosyalEtkinlik : Etkinlik
 {
-    private const double EnAzOrtalama = 4.0;
-
     public override string TurAdi => "Sosyal";
 
-    public SosyalEtkinlik(int id, string ad, DateTime tarih, Komite sorumluKomite, bool tamamlandi = false)
-        : base(id, ad, tarih, sorumluKomite, tamamlandi)
-    {
-    }
+    public SosyalEtkinlik(int id, string ad, DateTime tarih, Komite komite, bool tamamlandi)
+        : base(id, ad, tarih, komite, tamamlandi) { }
 
-    public override bool TekrarOnerilirMi(List<Geribildirim> geribildirimler)
+    public override bool TekrarOnerilirMi(Geribildirim[] puanlar)
     {
-        return OrtalamaPuan(geribildirimler) >= EnAzOrtalama;
+        return OrtalamaPuan(puanlar) >= 4;
     }
 }

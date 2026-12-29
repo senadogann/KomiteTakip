@@ -2,10 +2,10 @@ using System;
 
 namespace KomiteTakip.Entities;
 
-/// <summary>Bir üyenin tamamlanmış bir etkinliğe verdiği puan.</summary>
+// Bir üyenin tamamlanmış bir etkinliğe verdiği puan.
 public class Geribildirim
 {
-    public int Id { get; private set; }
+    public int Id { get; }
     public int EtkinlikId { get; }
     public Uye Uye { get; }
     public int Puan { get; }
@@ -19,15 +19,8 @@ public class Geribildirim
 
         Id = id;
         EtkinlikId = etkinlikId;
-        Uye = uye ?? throw new ArgumentException("Puanı veren üye seçilmelidir.");
+        Uye = uye;
         Puan = puan;
         TekrarEdilsin = tekrarEdilsin;
-    }
-
-    public void IdAta(int id)
-    {
-        if (Id != 0)
-            throw new InvalidOperationException("Kaydın numarası zaten var.");
-        Id = id;
     }
 }

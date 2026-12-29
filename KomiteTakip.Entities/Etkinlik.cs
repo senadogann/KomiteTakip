@@ -1,88 +1,73 @@
 using System;
-using System.Collections.Generic;
 
 namespace KomiteTakip.Entities;
 
-/// <summary>
-/// Etkinliklerin ortak sınıfı. "Tekrar yapılsın mı?" kararının ölçütü türe göre
-/// değiştiği için TekrarOnerilirMi soyuttur; her tür kendi kararını yazar.
-/// </summary>
+// Etkinliklerin ortak sınıfı. "Tekrar yapılsın mı?" kararı türe göre değiştiği
+// için TekrarOnerilirMi soyuttur; her tür kendi kararını yazar.
 public abstract class Etkinlik
 {
-    public int Id { get; private set; }
+    public int Id { get; }
     public string Ad { get; private set; }
     public DateTime Tarih { get; private set; }
-    public Komite SorumluKomite { get; private set; }
+    public Komite Komite { get; private set; }
     public bool Tamamlandi { get; private set; }
 
     public abstract string TurAdi { get; }
 
-    protected Etkinlik(int id, string ad, DateTime tarih, Komite sorumluKomite, bool tamamlandi)
+    // Tablodaki sütunlarda gösterilir.
+    public string KomiteAdi => Komite.Ad;
+    public string DurumMetni => Tamamlandi ? "Tamamlandı" : "Planlandı";
+
+    protected Etkinlik(int id, string ad, DateTime tarih, Komite komite, bool tamamlandi)
     {
-        AdKontrol(ad);
+        if (string.IsNullOrWhiteSpace(ad))
+            throw new ArgumentException("Etkinlik adı boş olamaz.");
 
         Id = id;
         Ad = ad.Trim();
         Tarih = tarih.Date;
-        SorumluKomite = sorumluKomite ?? throw new ArgumentException("Sorumlu komite seçilmelidir.");
+        Komite = komite;
         Tamamlandi = tamamlandi;
     }
 
-    /// <summary>Verilen puanlara göre etkinliğin tekrar yapılması önerilir mi?</summary>
-    public abstract bool TekrarOnerilirMi(List<Geribildirim> geribildirimler);
+    public abstract bool TekrarOnerilirMi(Geribildirim[] puanlar);
 
-    public void IdAta(int id)
+    public void BilgileriGuncelle(string ad, DateTime tarih, Komite komite)
     {
-        if (Id != 0)
-            throw new InvalidOperationException("Kaydın numarası zaten var.");
-        Id = id;
-    }
+        if (string.IsNullOrWhiteSpace(ad))
+            throw new ArgumentException("Etkinlik adı boş olamaz.");
 
-    public void BilgileriGuncelle(string ad, DateTime tarih, Komite sorumluKomite)
-    {
-        AdKontrol(ad);
-        SorumluKomite = sorumluKomite ?? throw new ArgumentException("Sorumlu komite seçilmelidir.");
         Ad = ad.Trim();
         Tarih = tarih.Date;
+        Komite = komite;
     }
 
     public bool Tamamla()
     {
         if (Tamamlandi) return false;
+
         Tamamlandi = true;
         return true;
     }
 
-    public static double OrtalamaPuan(List<Geribildirim> geribildirimler)
+    public double OrtalamaPuan(Geribildirim[] puanlar)
     {
-        if (geribildirimler.Count == 0) return 0;
+        if (puanlar.Length == 0) return 0;
 
         int toplam = 0;
-        foreach (Geribildirim g in geribildirimler)
-            toplam += g.Puan;
+        foreach (Geribildirim puan in puanlar)
+            toplam = toplam + puan.Puan;
 
-        return (double)toplam / geribildirimler.Count;
+        return (double)toplam / puanlar.Length;
     }
 
-    /// <summary>"Tekrar edilsin" diyenlerin oranı (0 ile 1 arası).</summary>
-    public static double TekrarOrani(List<Geribildirim> geribildirimler)
+    public int TekrarIsteyenSayisi(Geribildirim[] puanlar)
     {
-        if (geribildirimler.Count == 0) return 0;
-
-        int isteyen = 0;
-        foreach (Geribildirim g in geribildirimler)
+        int sayi = 0;
+        foreach (Geribildirim puan in puanlar)
         {
-            if (g.TekrarEdilsin) isteyen++;
+            if (puan.TekrarEdilsin) sayi++;
         }
-
-        return (double)isteyen / geribildirimler.Count;
+        return sayi;
     }
-
-    private static void AdKontrol(string ad)
-    {
-        if (string.IsNullOrWhiteSpace(ad))
-            throw new ArgumentException("Etkinlik adı boş olamaz.");
-    }
-
-    public override string ToString() => $"{Ad} ({Tarih:dd.MM.yyyy})";
 }
