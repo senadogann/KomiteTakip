@@ -4,15 +4,29 @@ using KomiteTakip.Entities.Depolar;
 
 namespace KomiteTakip.DAL.Bellek;
 
+// Komiteleri listede tutar. MySQL olmadan denemek için kullanılır.
 public class BellekKomiteDeposu : IKomiteDeposu
 {
-    private readonly List<Komite> kayitlar = new List<Komite>();
+    private readonly List<Komite> _komiteler = new();
+    private int _sonId = 0;
 
-    public List<Komite> Listele() => new List<Komite>(kayitlar);
+    public BellekKomiteDeposu()
+    {
+        Ekle(new Komite(0, "Organizasyon"));
+        Ekle(new Komite(0, "Sosyal Medya"));
+        Ekle(new Komite(0, "Sponsorluk"));
+        Ekle(new Komite(0, "AR-GE"));
+    }
 
+    public Komite[] Listele()
+    {
+        return _komiteler.ToArray();
+    }
+
+    // MySQL'deki AUTO_INCREMENT gibi sıradaki numarayı verir.
     public void Ekle(Komite komite)
     {
-        komite.IdAta(kayitlar.Count + 1);
-        kayitlar.Add(komite);
+        _sonId++;
+        _komiteler.Add(new Komite(_sonId, komite.Ad));
     }
 }

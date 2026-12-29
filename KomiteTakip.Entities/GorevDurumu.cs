@@ -1,9 +1,7 @@
 namespace KomiteTakip.Entities;
 
-/// <summary>Bir görevin sırayla geçtiği durumlar.</summary>
+// Bir görevin sırayla geçtiği durumlar.
 public enum GorevDurumu
 {
-    Atandi,
-    DevamEdiyor,
-    Tamamlandi
+    Atandi, DevamEdiyor, Tamamlandi
 }

@@ -54,7 +54,7 @@ classDiagram
     Komite "1" --> "0..*" Uye
     Komite "1" --> "0..*" Etkinlik
     Uye "1" --> "0..*" Gorev
-    Etkinlik "0..1" --> "0..*" Gorev
+    Etkinlik "1" --> "0..*" Gorev
     Etkinlik "1" --> "0..*" Geribildirim
     Uye "1" --> "0..*" Geribildirim
     Etkinlik <|-- SosyalEtkinlik
@@ -66,19 +66,12 @@ classDiagram
     class IGorevDeposu {
         <<interface>>
         +Listele()
-        +Bul(id)
         +Ekle(gorev)
         +Guncelle(gorev)
-        +Sil(id)
-    }
-    class MySqlDepo {
-        <<abstract>>
-        #Sorgula()
-        #Calistir()
+        +Sil(gorev)
     }
     IGorevDeposu <|.. BellekGorevDeposu
     IGorevDeposu <|.. MySqlGorevDeposu
-    MySqlDepo <|-- MySqlGorevDeposu
     GorevServisi --> IGorevDeposu
 ```
 
@@ -91,7 +84,7 @@ erDiagram
     Komite ||--o{ Uye : "üyeleri"
     Komite ||--o{ Etkinlik : "sorumlu"
     Uye ||--o{ Gorev : "üstlenir"
-    Etkinlik |o--o{ Gorev : "hazırlığı"
+    Etkinlik ||--o{ Gorev : "hazırlığı"
     Etkinlik ||--o{ Geribildirim : "alır"
     Uye ||--o{ Geribildirim : "verir"
     Komite {
@@ -137,5 +130,4 @@ erDiagram
 | `Durum`, `Aktif` ve `Tamamlandi` alanlarında `private set` | Bu değerler sadece kuralı uygulayan metotlarla değişsin |
 | `Etkinlik` soyut, iki alt sınıfı var | "Tekrar yapılsın mı?" ölçütü türe göre değişiyor: Sosyal için ortalama en az 4; Eğitim için ortalama en az 3,5 ve tekrar isteyenler yarıdan fazla |
 | Depo arayüzleri | Servis, kaydın bellekte mi MySQL'de mi tutulduğunu bilmiyor; ikisi de aynı kurallarla çalışıyor |
-| `MySqlDepo` taban sınıfı | Bağlantı açma ve sorgu çalıştırma kodu beş depoda tekrar etmesin |
 | `IslemSonucu` | Kuralın reddettiği işlem bir program hatası değil; form sonucu ve açıklamayı birlikte alıyor |

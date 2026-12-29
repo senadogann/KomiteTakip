@@ -23,24 +23,24 @@ IYZ2209 Nesne Yönelimli Programlama dönem projesi, Grup G19, 2026-2027 Güz
 1. Depoyu klonlayın ve `KomiteTakip.sln` dosyasını Visual Studio 2022 ile açın.
 2. MySQL'de boş bir veritabanı oluşturup seçin:
    ```sql
-   CREATE DATABASE komitetakip CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE DATABASE komitetakip CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
    USE komitetakip;
    ```
    Bölüm sunucusunu kullanıyorsanız size verilen veritabanını seçin.
 3. Sırasıyla `database/01_tablolar.sql` ve `database/02_ornek_veri.sql` betiklerini çalıştırın.
-4. `KomiteTakip.UI/ayarlar.ornek.json` dosyasını aynı klasöre `ayarlar.json` adıyla kopyalayıp doldurun:
+4. `KomiteTakip.UI/ayarlar.ornek.txt` dosyasını aynı klasöre `ayarlar.txt` adıyla kopyalayın. Her başlığın **altındaki** satıra değerini yazın:
 
-   | Alan | Anlamı |
+   | Başlık | Altına ne yazılır |
    |---|---|
    | Sunucu | Sunucu adresi, kendi bilgisayarınızda `localhost` |
    | Port | Genelde `3306` |
-   | VeriTabani | Örneğin `komitetakip` |
-   | Kullanici, Parola | MySQL kullanıcı bilgileriniz |
+   | Veritabanı | Örneğin `komitetakip` |
+   | Kullanıcı, Parola | MySQL kullanıcı bilgileriniz |
 
-   `ayarlar.json` `.gitignore` içindedir, depoya gönderilmez.
+   `ayarlar.txt` `.gitignore` içindedir, depoya gönderilmez.
 5. `KomiteTakip.UI` projesini başlangıç projesi yapıp F5 ile çalıştırın. Ana ekranın altında **Kayıt yeri: MySQL** yazmalıdır.
 
-`ayarlar.json` yoksa program örnek kayıtlarla **bellekte** açılır ve bunu ana ekranda yazar. Bu mod sadece deneme içindir, kayıtlar program kapanınca silinir.
+`ayarlar.txt` yoksa program örnek kayıtlarla **bellekte** açılır ve bunu ana ekranda yazar. Bu mod sadece deneme içindir, kayıtlar program kapanınca silinir.
 
 ## Kısa kullanım
 
@@ -57,6 +57,5 @@ IYZ2209 Nesne Yönelimli Programlama dönem projesi, Grup G19, 2026-2027 Güz
 | `KomiteTakip.BLL` | Servisler: iş kuralları |
 | `KomiteTakip.DAL` | Bellek ve MySQL depoları |
 | `KomiteTakip.Entities` | Model sınıfları ve depo arayüzleri |
-| `KomiteTakip.Senaryolar` | Kullanım senaryolarını çalıştıran konsol programı |
 | `database` | Tablo ve örnek veri betikleri |
 | `docs` | Kapsam, şemalar, senaryo sonuçları, eksikler ve kaynaklar |

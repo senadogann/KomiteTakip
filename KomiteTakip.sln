@@ -11,8 +11,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KomiteTakip.DAL", "KomiteTa
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KomiteTakip.Entities", "KomiteTakip.Entities\KomiteTakip.Entities.csproj", "{939D0B0E-0DCA-48C0-BB33-D1EC592605D6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KomiteTakip.Senaryolar", "KomiteTakip.Senaryolar\KomiteTakip.Senaryolar.csproj", "{C5EF9D06-41E7-4871-B22A-15E21698E994}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -38,9 +36,5 @@ Global
 		{939D0B0E-0DCA-48C0-BB33-D1EC592605D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{939D0B0E-0DCA-48C0-BB33-D1EC592605D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{939D0B0E-0DCA-48C0-BB33-D1EC592605D6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{C5EF9D06-41E7-4871-B22A-15E21698E994}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{C5EF9D06-41E7-4871-B22A-15E21698E994}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{C5EF9D06-41E7-4871-B22A-15E21698E994}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{C5EF9D06-41E7-4871-B22A-15E21698E994}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

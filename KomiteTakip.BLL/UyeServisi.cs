@@ -7,116 +7,117 @@ namespace KomiteTakip.BLL;
 
 public class UyeServisi
 {
-    private readonly IUyeDeposu uyeler;
-    private readonly IKomiteDeposu komiteler;
-    private readonly IGorevDeposu gorevler;
+    private readonly IUyeDeposu _uyeler;
+    private readonly IKomiteDeposu _komiteler;
+    private readonly IGorevDeposu _gorevler;
 
     public UyeServisi(IUyeDeposu uyeler, IKomiteDeposu komiteler, IGorevDeposu gorevler)
     {
-        this.uyeler = uyeler;
-        this.komiteler = komiteler;
-        this.gorevler = gorevler;
+        _uyeler = uyeler;
+        _komiteler = komiteler;
+        _gorevler = gorevler;
     }
 
-    public List<Komite> KomiteleriListele() => komiteler.Listele();
+    public Komite[] KomiteleriListele()
+    {
+        return _komiteler.Listele();
+    }
 
     public IslemSonucu KomiteEkle(string ad)
     {
+        foreach (Komite komite in _komiteler.Listele())
+        {
+            if (string.Equals(komite.Ad, ad.Trim(), StringComparison.OrdinalIgnoreCase))
+                return new IslemSonucu(false, "Bu adda bir komite zaten var.");
+        }
+
         try
         {
-            var yeni = new Komite(0, ad);
-            foreach (Komite komite in komiteler.Listele())
-            {
-                if (Metin.Ayni(komite.Ad, yeni.Ad))
-                    return IslemSonucu.Ret("Bu adda bir komite zaten var.");
-            }
-
-            komiteler.Ekle(yeni);
-            return IslemSonucu.Tamam($"{yeni.Ad} komitesi eklendi.");
+            _komiteler.Ekle(new Komite(0, ad));
+            return new IslemSonucu(true, "Komite eklendi.");
         }
         catch (ArgumentException hata)
         {
-            return IslemSonucu.Ret(hata.Message);
+            return new IslemSonucu(false, hata.Message);
         }
     }
 
-    /// <summary>Ada veya numaraya göre arar. komiteId 0 ise bütün komiteler gelir.</summary>
-    public List<Uye> Ara(string aranan, int komiteId, bool pasiflerDahil)
+    // Ada göre arar. komiteId 0 ise bütün komiteler gelir.
+    public Uye[] Ara(string aranan, int komiteId, bool pasiflerDahil)
     {
         var sonuc = new List<Uye>();
-        foreach (Uye uye in uyeler.Listele())
+        foreach (Uye uye in _uyeler.Listele())
         {
-            if (!pasiflerDahil && !uye.Aktif) continue;
-            if (komiteId != 0 && uye.Komite.Id != komiteId) continue;
-            if (!Metin.Iceriyor(uye.AdSoyad, aranan) && !Metin.Iceriyor(uye.OgrenciNo, aranan)) continue;
-            sonuc.Add(uye);
+            bool adUygun = uye.AdSoyad.ToLower().Contains(aranan.Trim().ToLower());
+            bool komiteUygun = komiteId == 0 || uye.Komite.Id == komiteId;
+            bool durumUygun = pasiflerDahil || uye.Aktif;
+
+            if (adUygun && komiteUygun && durumUygun)
+                sonuc.Add(uye);
         }
-        return sonuc;
+        return sonuc.ToArray();
     }
 
-    public List<Uye> AktifleriListele() => Ara("", 0, false);
-
-    public IslemSonucu Ekle(string adSoyad, string ogrenciNo, Komite? komite)
+    public Uye[] AktifleriListele()
     {
-        try
-        {
-            var yeni = new Uye(0, adSoyad, ogrenciNo, komite!);
-            foreach (Uye uye in uyeler.Listele())
-            {
-                if (uye.OgrenciNo == yeni.OgrenciNo)
-                    return IslemSonucu.Ret("Bu öğrenci numarasıyla kayıtlı bir üye var.");
-            }
-
-            uyeler.Ekle(yeni);
-            return IslemSonucu.Tamam($"{yeni.AdSoyad} eklendi.");
-        }
-        catch (ArgumentException hata)
-        {
-            return IslemSonucu.Ret(hata.Message);
-        }
+        return Ara("", 0, false);
     }
 
-    public IslemSonucu Guncelle(int uyeId, string adSoyad, Komite? komite)
+    public IslemSonucu Ekle(string adSoyad, string ogrenciNo, Komite komite)
     {
-        Uye? uye = uyeler.Bul(uyeId);
-        if (uye == null) return IslemSonucu.Ret("Önce listeden bir üye seçin.");
+        foreach (Uye uye in _uyeler.Listele())
+        {
+            if (uye.OgrenciNo == ogrenciNo.Trim())
+                return new IslemSonucu(false, "Bu öğrenci numarasıyla kayıtlı bir üye var.");
+        }
 
         try
         {
-            uye.BilgileriGuncelle(adSoyad, komite!);
-            uyeler.Guncelle(uye);
-            return IslemSonucu.Tamam("Üye bilgileri güncellendi.");
+            _uyeler.Ekle(new Uye(0, adSoyad, ogrenciNo, komite, true));
+            return new IslemSonucu(true, "Üye eklendi.");
         }
         catch (ArgumentException hata)
         {
-            return IslemSonucu.Ret(hata.Message);
+            return new IslemSonucu(false, hata.Message);
         }
     }
 
-    public IslemSonucu PasifeAl(int uyeId)
+    public IslemSonucu Guncelle(Uye uye, string adSoyad, Komite komite)
     {
-        Uye? uye = uyeler.Bul(uyeId);
-        if (uye == null) return IslemSonucu.Ret("Önce listeden bir üye seçin.");
+        try
+        {
+            uye.BilgileriGuncelle(adSoyad, komite);
+            _uyeler.Guncelle(uye);
+            return new IslemSonucu(true, "Üye bilgileri güncellendi.");
+        }
+        catch (ArgumentException hata)
+        {
+            return new IslemSonucu(false, hata.Message);
+        }
+    }
 
+    public IslemSonucu PasifeAl(Uye uye)
+    {
         // Açık görevi olan üye pasife alınırsa o görevler sahipsiz kalır.
-        foreach (Gorev gorev in gorevler.Listele())
+        foreach (Gorev gorev in _gorevler.Listele())
         {
-            if (gorev.Acik && gorev.AtananUye.Id == uyeId)
-                return IslemSonucu.Ret("Açık görevi olan üye pasife alınamaz.");
+            if (gorev.Acik && gorev.AtananUye.Id == uye.Id)
+                return new IslemSonucu(false, "Açık görevi olan üye pasife alınamaz.");
         }
 
-        if (!uye.PasifeAl()) return IslemSonucu.Ret("Üye zaten pasif.");
-        uyeler.Guncelle(uye);
-        return IslemSonucu.Tamam($"{uye.AdSoyad} pasife alındı.");
+        if (!uye.PasifeAl())
+            return new IslemSonucu(false, "Üye zaten pasif.");
+
+        _uyeler.Guncelle(uye);
+        return new IslemSonucu(true, $"{uye.AdSoyad} pasife alındı.");
     }
 
-    public IslemSonucu AktifEt(int uyeId)
+    public IslemSonucu AktifEt(Uye uye)
     {
-        Uye? uye = uyeler.Bul(uyeId);
-        if (uye == null) return IslemSonucu.Ret("Önce listeden bir üye seçin.");
-        if (!uye.AktifEt()) return IslemSonucu.Ret("Üye zaten aktif.");
+        if (!uye.AktifEt())
+            return new IslemSonucu(false, "Üye zaten aktif.");
 
-        uyeler.Guncelle(uye);
-        return IslemSonucu.Tamam($"{uye.AdSoyad} yeniden aktif.");
+        _uyeler.Guncelle(uye);
+        return new IslemSonucu(true, $"{uye.AdSoyad} yeniden aktif.");
     }
 }
