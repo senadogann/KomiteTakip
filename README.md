@@ -58,4 +58,4 @@ IYZ2209 Nesne Yönelimli Programlama dönem projesi, Grup G19, 2026-2027 Güz
 | `KomiteTakip.DAL` | Bellek ve MySQL depoları |
 | `KomiteTakip.Entities` | Model sınıfları ve depo arayüzleri |
 | `database` | Tablo ve örnek veri betikleri |
-| `docs` | Kapsam, şemalar, senaryo sonuçları, eksikler ve kaynaklar |
+| `docs` | Proje raporu, tanıtım videosu, kapsam, şemalar, senaryo sonuçları, eksikler ve kaynaklar |
