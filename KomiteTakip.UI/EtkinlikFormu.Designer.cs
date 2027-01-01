@@ -48,6 +48,7 @@ partial class EtkinlikFormu
         lblAra = new System.Windows.Forms.Label();
         txtAra = new System.Windows.Forms.TextBox();
         cmbDurumFiltre = new System.Windows.Forms.ComboBox();
+        cmbTurFiltre = new System.Windows.Forms.ComboBox();
         colEtkinliklerAd = new System.Windows.Forms.DataGridViewTextBoxColumn();
         colEtkinliklerTur = new System.Windows.Forms.DataGridViewTextBoxColumn();
         colEtkinliklerTarih = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -318,6 +319,7 @@ partial class EtkinlikFormu
         pnlListe.Controls.Add(lblAra);
         pnlListe.Controls.Add(txtAra);
         pnlListe.Controls.Add(cmbDurumFiltre);
+        pnlListe.Controls.Add(cmbTurFiltre);
         pnlListe.Controls.Add(dgvEtkinlikler);
         pnlListe.Controls.Add(lblRapor);
         pnlListe.Controls.Add(dgvPuanlar);
@@ -356,6 +358,16 @@ partial class EtkinlikFormu
         cmbDurumFiltre.Size = new System.Drawing.Size(150, 25);
         cmbDurumFiltre.TabIndex = 13;
         cmbDurumFiltre.SelectedIndexChanged += FiltreDegisti;
+        // 
+        // cmbTurFiltre
+        // 
+        cmbTurFiltre.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        cmbTurFiltre.FormattingEnabled = true;
+        cmbTurFiltre.Location = new System.Drawing.Point(390, 16);
+        cmbTurFiltre.Name = "cmbTurFiltre";
+        cmbTurFiltre.Size = new System.Drawing.Size(130, 25);
+        cmbTurFiltre.TabIndex = 14;
+        cmbTurFiltre.SelectedIndexChanged += FiltreDegisti;
         // 
         // dgvEtkinlikler
         // 
@@ -397,7 +409,7 @@ partial class EtkinlikFormu
         dgvEtkinlikler.Location = new System.Drawing.Point(16, 56);
         dgvEtkinlikler.Name = "dgvEtkinlikler";
         dgvEtkinlikler.Size = new System.Drawing.Size(586, 226);
-        dgvEtkinlikler.TabIndex = 14;
+        dgvEtkinlikler.TabIndex = 15;
         dgvEtkinlikler.SelectionChanged += SecimDegisti;
         // 
         // colEtkinliklerAd
@@ -494,7 +506,7 @@ partial class EtkinlikFormu
         dgvPuanlar.Location = new System.Drawing.Point(16, 342);
         dgvPuanlar.Name = "dgvPuanlar";
         dgvPuanlar.Size = new System.Drawing.Size(586, 126);
-        dgvPuanlar.TabIndex = 15;
+        dgvPuanlar.TabIndex = 16;
         // 
         // colPuanlarUye
         // 
@@ -584,6 +596,7 @@ partial class EtkinlikFormu
     private System.Windows.Forms.Label lblAra;
     private System.Windows.Forms.TextBox txtAra;
     private System.Windows.Forms.ComboBox cmbDurumFiltre;
+    private System.Windows.Forms.ComboBox cmbTurFiltre;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerAd;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerTur;
     private System.Windows.Forms.DataGridViewTextBoxColumn colEtkinliklerTarih;

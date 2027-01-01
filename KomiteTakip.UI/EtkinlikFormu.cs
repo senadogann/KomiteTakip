@@ -36,6 +36,10 @@ public partial class EtkinlikFormu : Form
         cmbDurumFiltre.Items.Add("Planlandı");
         cmbDurumFiltre.Items.Add("Tamamlandı");
         cmbDurumFiltre.SelectedIndex = 0;
+        cmbTurFiltre.Items.Add("Tüm türler");
+        cmbTurFiltre.Items.Add("Sosyal");
+        cmbTurFiltre.Items.Add("Eğitim");
+        cmbTurFiltre.SelectedIndex = 0;
     }
 
     private void ListeyiYenile()
@@ -44,7 +48,12 @@ public partial class EtkinlikFormu : Form
         if (cmbDurumFiltre.SelectedIndex > 0)
             durum = cmbDurumFiltre.Text;
 
-        dgvEtkinlikler.DataSource = _servis.Etkinlik.Ara(txtAra.Text, durum);
+        string tur = "";
+        if (cmbTurFiltre.SelectedIndex > 0)
+            tur = cmbTurFiltre.Text;
+
+        Etkinlik[] etkinlikler = _servis.Etkinlik.Ara(txtAra.Text, durum);
+        dgvEtkinlikler.DataSource = _servis.Etkinlik.TureGoreFiltrele(etkinlikler, tur);
         // Liste yenilenince ilk satır kendiliğinden seçili kalmasın.
         dgvEtkinlikler.ClearSelection();
         dgvEtkinlikler.CurrentCell = null;
