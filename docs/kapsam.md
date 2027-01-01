@@ -2,16 +2,16 @@
 
 ## Ana iş akışı
 
-Etkinlik planlanır → hazırlık görevleri üyelere atanır → görevler başlatılıp tamamlanır → etkinlik tamamlanır → üyeler puan verir → sistem tekrar önerisini gösterir.
+Etkinlik planlanır → hazırlık görevleri üyelere atanır → görevler başlatılıp tamamlanır → etkinlik tamamlanır → üyelerden toplanan puanlar girilir → sistem tekrar önerisini gösterir.
 
 ## Ekranlar
 
 | Ekran | İşlemler |
 |---|---|
-| Ana ekran | Geciken görevler, üye başına açık görev sayısı |
+| Ana ekran | Üye, açık görev, geciken görev ve etkinlik sayısı; geciken görevler, üye başına açık görev |
 | Üyeler ve komiteler | Ekle, güncelle, pasife al, aktif et; ada ve komiteye göre ara |
 | Görevler | Ata, güncelle, başlat, tamamla, sil; komiteye, duruma ve gecikmeye göre filtrele |
-| Etkinlikler ve puanlar | Planla, güncelle, tamamla, puan ver; ada ve duruma göre ara; memnuniyet raporu |
+| Etkinlikler ve puanlar | Planla, güncelle, tamamla, puan ver; ada, duruma ve türe göre ara; memnuniyet raporu |
 
 ## Temel iş kuralları
 

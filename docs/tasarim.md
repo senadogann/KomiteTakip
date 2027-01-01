@@ -4,12 +4,12 @@
 
 ```mermaid
 flowchart LR
-    UI[UI: Formlar] --> BLL[BLL: Servisler]
-    BLL --> DAL[DAL: Depolar]
-    UI --> E[Entities: Modeller ve arayüzler]
-    BLL --> E
-    DAL --> E
-    DAL --> DB[(MySQL)]
+    UI["KomiteTakip.UI<br>Windows Forms"] -.-> BLL["KomiteTakip.BLL<br>İş kuralları"]
+    BLL -.-> DAL["KomiteTakip.DAL<br>Veri erişimi"]
+    UI -.-> E["KomiteTakip.Entities<br>Ortak sınıflar"]
+    BLL -.-> E
+    DAL -.-> E
+    DAL -.-> DB[(MySQL)]
 ```
 
 **Örnek akış:** Görevi ata düğmesi → `GorevServisi.Ata` → üye, tarih ve kural 1 kontrolü → `Gorev` nesnesi (kural 4 burada) → `IGorevDeposu.Ekle` → `IslemSonucu` forma döner → form mesajı yazar ve listeyi yeniler.
@@ -19,44 +19,49 @@ flowchart LR
 ```mermaid
 classDiagram
     class Komite {
-        +int Id
-        +string Ad
+        +Id: int [readOnly]
+        +Ad: string [readOnly]
     }
     class Uye {
-        +string AdSoyad
-        +string OgrenciNo
-        +bool Aktif
+        +AdSoyad: string
+        +OgrenciNo: string [readOnly]
+        +Aktif: bool
         +PasifeAl() bool
         +AktifEt() bool
     }
     class Gorev {
-        +string Baslik
-        +DateTime SonTarih
-        +GorevDurumu Durum
+        +Baslik: string
+        +SonTarih: DateTime
+        +Durum: GorevDurumu
         +Baslat() bool
         +Tamamla() bool
         +GeciktiMi(bugun) bool
     }
     class Etkinlik {
         <<abstract>>
-        +string Ad
-        +DateTime Tarih
-        +bool Tamamlandi
+        +Ad: string
+        +Tarih: DateTime
+        +Tamamlandi: bool
         +Tamamla() bool
-        +TekrarOnerilirMi(liste)* bool
+        +OrtalamaPuan(puanlar) double
+        +TekrarOnerilirMi(puanlar)* bool
     }
-    class SosyalEtkinlik
-    class EgitimEtkinligi
+    class SosyalEtkinlik {
+        +TekrarOnerilirMi(puanlar) bool
+    }
+    class EgitimEtkinligi {
+        +TekrarOnerilirMi(puanlar) bool
+    }
     class Geribildirim {
-        +int Puan
-        +bool TekrarEdilsin
+        +Puan: int [readOnly]
+        +TekrarEdilsin: bool [readOnly]
     }
-    Komite "1" --> "0..*" Uye
-    Komite "1" --> "0..*" Etkinlik
-    Uye "1" --> "0..*" Gorev
-    Etkinlik "1" --> "0..*" Gorev
-    Etkinlik "1" --> "0..*" Geribildirim
-    Uye "1" --> "0..*" Geribildirim
+    Komite "1" o-- "0..*" Uye
+    Komite "1" -- "0..*" Etkinlik
+    Uye "1" -- "0..*" Gorev
+    Etkinlik "1" -- "0..*" Gorev
+    Etkinlik "1" -- "0..*" Geribildirim
+    Uye "1" -- "0..*" Geribildirim
     Etkinlik <|-- SosyalEtkinlik
     Etkinlik <|-- EgitimEtkinligi
 ```
@@ -72,7 +77,7 @@ classDiagram
     }
     IGorevDeposu <|.. BellekGorevDeposu
     IGorevDeposu <|.. MySqlGorevDeposu
-    GorevServisi --> IGorevDeposu
+    GorevServisi ..> IGorevDeposu
 ```
 
 Üye, komite, etkinlik ve geri bildirim depoları da aynı düzendedir.
