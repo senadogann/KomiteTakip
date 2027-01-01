@@ -32,7 +32,17 @@ public class EtkinlikServisi
         }
         return sonuc.ToArray();
     }
-
+    // tur "" ise bütün türler gelir.
+    public Etkinlik[] TureGoreFiltrele(Etkinlik[] etkinlikler, string tur)
+    {
+        var sonuc = new List<Etkinlik>();
+        foreach (Etkinlik etkinlik in etkinlikler)
+        {
+            if (tur == "" || etkinlik.TurAdi == tur)
+                sonuc.Add(etkinlik);
+        }
+        return sonuc.ToArray();
+    }
     public IslemSonucu Ekle(string tur, string ad, DateTime tarih, Komite komite)
     {
         if (tarih.Date < DateTime.Today)
